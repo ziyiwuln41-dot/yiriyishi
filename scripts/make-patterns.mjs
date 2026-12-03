@@ -126,4 +126,27 @@ chuPatterns("chuqi");
   const pale = (svg) => svg.replaceAll(green, "#F8F2E7").replaceAll(blue, "#F8F2E7").replaceAll(red, "#F8F2E7").replaceAll(ink, "#F8F2E7");
   png("dunhuang-tile.png", 220, 220, `<g opacity="0.12">${pale(scroll(220, 55, 18, 110, 0.7) + scroll(220, 165, 18, 110, 0.7))}</g>`);
 }
+// ── 唐三彩 · 宝相花与联珠纹: the round Tang rosette and the pearl roundels of Silk Road brocade ──
+{
+  const { accent: amber, gold: green, ink } = PALETTES.sancai.light;
+  const cream = "#F3E3BF";
+  // A rosette: eight pointed outer petals, eight round inner petals, a ringed centre.
+  const rosette = (x, y, r, c1 = amber, c2 = green) => {
+    let out = "";
+    for (let i = 0; i < 8; i++) out += `<path transform="translate(${x} ${y}) rotate(${i * 45})" d="M0 ${-r * 0.35} C${r * 0.28} ${-r * 0.55} ${r * 0.22} ${-r * 0.9} 0 ${-r} C${-r * 0.22} ${-r * 0.9} ${-r * 0.28} ${-r * 0.55} 0 ${-r * 0.35} Z" fill="${c1}"/>`;
+    for (let i = 0; i < 8; i++) out += `<circle transform="translate(${x} ${y}) rotate(${i * 45 + 22.5})" cx="0" cy="${-r * 0.42}" r="${r * 0.17}" fill="${c2}"/>`;
+    return out + `<circle cx="${x}" cy="${y}" r="${r * 0.22}" fill="${cream}" stroke="${ink}" stroke-width="${r * 0.05}"/><circle cx="${x}" cy="${y}" r="${r * 0.09}" fill="${amber}"/>`;
+  };
+  // A pearl roundel: a ring of small beads.
+  const pearls = (x, y, r, n = 14, c = amber) => Array.from({ length: n }, (_, i) => { const a = (i / n) * Math.PI * 2; return `<circle cx="${(x + r * Math.cos(a)).toFixed(1)}" cy="${(y + r * Math.sin(a)).toFixed(1)}" r="${r * 0.11}" fill="${c}"/>`; }).join("");
+  png("sancai-band.png", 600, 64,
+    `<g opacity="0.85"><rect x="0" y="2" width="600" height="4" fill="${green}"/><rect x="0" y="58" width="600" height="4" fill="${green}"/>
+     ${repeat(5, 120, (x) => rosette(x + 60, 32, 22))}
+     ${repeat(6, 120, (x) => pearls(x, 32, 13) + `<circle cx="${x}" cy="32" r="5" fill="${green}"/>`)}</g>`);
+  png("sancai-divider.png", 300, 28,
+    `<g opacity="0.85"><line x1="20" y1="14" x2="128" y2="14" stroke="${amber}" stroke-width="1"/><line x1="172" y1="14" x2="280" y2="14" stroke="${amber}" stroke-width="1"/>
+     ${rosette(150, 14, 12)}</g>`);
+  png("sancai-mark.png", 170, 150, `<g opacity="0.15">${rosette(95, 80, 62)}</g>`);
+  png("sancai-tile.png", 220, 220, `<g opacity="0.13">${rosette(55, 55, 24, cream, cream)}${pearls(165, 165, 22, 16, cream)}</g>`);
+}
 console.log("patterns written");
