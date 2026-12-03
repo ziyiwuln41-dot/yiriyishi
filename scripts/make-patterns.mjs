@@ -149,4 +149,23 @@ chuPatterns("chuqi");
   png("sancai-mark.png", 170, 150, `<g opacity="0.15">${rosette(95, 80, 62)}</g>`);
   png("sancai-tile.png", 220, 220, `<g opacity="0.13">${rosette(55, 55, 24, cream, cream)}${pearls(165, 165, 22, 16, cream)}</g>`);
 }
+// ── 青莲 · 明月: blue lotus and the moon, for 李白 ──
+{
+  const { accent: blue, gold, ink } = PALETTES.qinglian.light;
+  const pale = "#F4F1E6";
+  // A lotus seen from the side: five pointed petals fanning up from a base.
+  const lotus = (x, y, s = 1, c = blue) => `<g transform="translate(${x} ${y}) scale(${s})">
+    ${[-60, -30, 0, 30, 60].map((a, i) => `<path transform="rotate(${a})" d="M0 0 C${7} -8 ${7} -20 0 -28 C${-7} -20 ${-7} -8 0 0 Z" fill="${c}" opacity="${i === 2 ? 1 : 0.75}"/>`).join("")}
+    <path d="M-18 2 Q0 8 18 2" stroke="${c}" stroke-width="2" fill="none"/></g>`;
+  const moon = (x, y, r, c = gold) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x + r * 0.35}" cy="${y - r * 0.2}" r="${r * 0.18}" fill="#FFFFFF" opacity="0.25"/>`;
+  const waves = (w, y, c, amp = 4, step = 24) => { let d = `M0 ${y}`; for (let x = 0; x < w; x += step) d += ` q${step / 4} ${-amp} ${step / 2} 0 t${step / 2} 0`; return `<path d="${d}" stroke="${c}" stroke-width="1.4" fill="none"/>`; };
+  png("qinglian-band.png", 600, 64,
+    `<g opacity="0.85">${waves(600, 52, blue)}${waves(600, 58, blue, 3, 18)}
+     ${repeat(5, 120, (x) => lotus(x + 60, 46, 0.95))}
+     ${repeat(5, 120, (x) => moon(x + 120, 22, 9))}</g>`);
+  png("qinglian-divider.png", 300, 28,
+    `<g opacity="0.85"><line x1="20" y1="14" x2="132" y2="14" stroke="${blue}" stroke-width="1"/><line x1="168" y1="14" x2="280" y2="14" stroke="${blue}" stroke-width="1"/>${moon(150, 14, 7)}</g>`);
+  png("qinglian-mark.png", 170, 150, `<g opacity="0.15">${moon(120, 40, 22)}${lotus(80, 125, 2.6)}</g>`);
+  png("qinglian-tile.png", 220, 220, `<g opacity="0.14">${moon(55, 55, 6, pale)}${lotus(165, 175, 0.7, pale)}<circle cx="150" cy="60" r="1.5" fill="${pale}"/><circle cx="30" cy="160" r="1.2" fill="${pale}"/><circle cx="100" cy="120" r="1" fill="${pale}"/></g>`);
+}
 console.log("patterns written");
